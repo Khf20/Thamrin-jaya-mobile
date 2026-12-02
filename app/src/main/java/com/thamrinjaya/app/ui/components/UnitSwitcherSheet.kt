@@ -66,7 +66,10 @@ fun UnitSwitcherSheet(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    Row(
+                        modifier = Modifier.weight(1f),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
                         Image(
                             painter = painterResource(id = R.drawable.logo_thamrin_jaya),
                             contentDescription = "Thamrin Jaya Group",
@@ -77,26 +80,28 @@ fun UnitSwitcherSheet(
                             contentScale = ContentScale.Fit
                         )
                         Spacer(modifier = Modifier.width(10.dp))
-                        Column {
+                        Column(modifier = Modifier.weight(1f)) {
                             Text(
                                 text = "Thamrin Jaya Group",
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 15.sp,
-                                color = Slate900
+                                color = Slate900,
+                                maxLines = 2
                             )
                             Text(
                                 text = "PORTAL HOLDING & UNIT BISNIS",
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.SemiBold,
                                 color = GroupAccent,
-                                letterSpacing = 1.sp
+                                letterSpacing = 1.sp,
+                                maxLines = 2
                             )
                         }
                     }
 
                     Box(
                         modifier = Modifier
-                            .size(40.dp)
+                            .size(48.dp)
                             .clip(RoundedCornerShape(12.dp))
                             .background(Slate100)
                             .clickable { onDismissRequest() },
@@ -135,8 +140,8 @@ fun UnitSwitcherSheet(
             items(ThamrinJayaData.companies) { company ->
                 SwitcherRow(
                     icon = Icons.Default.Factory,
-                    iconBoxColor = company.lightColor,
-                    iconTint = company.accentColor,
+                    iconBoxColor = brandAccentContainer(company.lightColor),
+                    iconTint = brandAccentForeground(company.accentColor),
                     title = company.name,
                     subtitle = company.category,
                     onClick = {
@@ -182,34 +187,23 @@ fun UnitSwitcherSheet(
                 }
             }
 
-            item {
-                SwitcherRow(
-                    icon = Icons.Default.Chat,
-                    iconBoxColor = GroupAccentSubtle,
-                    iconTint = GroupAccent,
-                    title = "WhatsApp Hotline",
-                    subtitle = "Chat langsung dengan tim grup",
-                    onClick = {
-                        IntentUtils.openWhatsApp(
-                            context,
-                            ThamrinJayaData.HOLDING_WHATSAPP,
-                            "Halo Thamrin Jaya Group, saya ingin informasi mengenai unit bisnis."
-                        )
-                    }
-                )
-            }
-
-            item {
-                SwitcherRow(
-                    icon = Icons.Default.LocationOn,
-                    iconBoxColor = GroupAccentSubtle,
-                    iconTint = GroupAccent,
-                    title = "Peta lokasi grup",
-                    subtitle = "Buka di Google Maps",
-                    onClick = {
-                        IntentUtils.openMapLocation(context, ThamrinJayaData.HOLDING_ADDRESS)
-                    }
-                )
+            if (ThamrinJayaData.isWhatsAppNumberConfigured(ThamrinJayaData.HOLDING_WHATSAPP)) {
+                item {
+                    SwitcherRow(
+                        icon = Icons.Default.Chat,
+                        iconBoxColor = GroupAccentSubtle,
+                        iconTint = GroupAccent,
+                        title = "WhatsApp Hotline",
+                        subtitle = "Chat langsung dengan tim grup",
+                        onClick = {
+                            IntentUtils.openWhatsApp(
+                                context,
+                                ThamrinJayaData.HOLDING_WHATSAPP,
+                                "Halo Thamrin Jaya Group, saya ingin informasi mengenai unit bisnis."
+                            )
+                        }
+                    )
+                }
             }
 
             item {

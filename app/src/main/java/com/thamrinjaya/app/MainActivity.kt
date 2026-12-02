@@ -72,9 +72,6 @@ class MainActivity : ComponentActivity() {
                                         Screen.CompanyProfile.createRoute(company.id, tab)
                                     )
                                 },
-                                onNavigateToAdmin = {
-                                    navController.navigate(Screen.Admin.route)
-                                },
                                 onOpenMenu = {
                                     showUnitSwitcher = true
                                 }
@@ -99,9 +96,6 @@ class MainActivity : ComponentActivity() {
                                 initialTab = initialTab,
                                 onBackClick = {
                                     navController.popBackStack()
-                                },
-                                onNavigateToAdmin = {
-                                    navController.navigate(Screen.Admin.route)
                                 },
                                 onOpenMenu = {
                                     showUnitSwitcher = true

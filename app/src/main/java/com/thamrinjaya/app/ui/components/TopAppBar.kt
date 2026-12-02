@@ -30,7 +30,6 @@ fun MainTopBar(
     logoResId: Int? = null,
     showBackButton: Boolean = false,
     onBackClick: () -> Unit = {},
-    onLogoClick: (() -> Unit)? = null,
     subtitleColor: Color = Slate500,
     onMenuClick: () -> Unit
 ) {
@@ -41,27 +40,19 @@ fun MainTopBar(
             .fillMaxWidth()
             .background(White)
             .windowInsetsPadding(WindowInsets.statusBars)
-            .height(65.dp)
+            .heightIn(min = 65.dp)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier
-                .weight(1f)
-                .then(
-                    if (onLogoClick != null) {
-                        Modifier.clickable { onLogoClick() }
-                    } else {
-                        Modifier
-                    }
-                )
+            modifier = Modifier.weight(1f)
         ) {
             if (showBackButton) {
                 Box(
                     modifier = Modifier
-                        .size(40.dp)
+                        .size(48.dp)
                         .clip(RoundedCornerShape(12.dp))
                         .background(Slate100)
                         .clickable { onBackClick() },
@@ -112,15 +103,15 @@ fun MainTopBar(
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp,
                     color = Slate900,
-                    maxLines = 1
+                    maxLines = 2
                 )
                 Text(
-                    text = subtitle.uppercase(),
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.SemiBold,
+                    text = subtitle,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Medium,
                     color = subtitleColor,
-                    letterSpacing = 1.sp,
-                    maxLines = 1
+                    letterSpacing = 0.2.sp,
+                    maxLines = 2
                 )
             }
         }
@@ -128,7 +119,7 @@ fun MainTopBar(
         // Tombol menu v2: kotak abu lembut radius 12, ikon Menu saja tanpa teks.
         Box(
             modifier = Modifier
-                .size(40.dp)
+                .size(48.dp)
                 .clip(RoundedCornerShape(12.dp))
                 .background(Slate100)
                 .clickable { onMenuClick() },

@@ -48,6 +48,7 @@ int color androidx_core_ripple_material_light 0x7f020006
 int color androidx_core_secondary_text_default_material_light 0x7f020007
 int color call_notification_answer_color 0x7f020008
 int color call_notification_decline_color 0x7f020009
+int color ic_launcher_background 0x7f020010
 int color notification_action_color_filter 0x7f02000a
 int color notification_icon_bg_color 0x7f02000b
 int color primary 0x7f02000c
@@ -81,7 +82,6 @@ int drawable hero_globalindo 0x7f040001
 int drawable hero_maxtech 0x7f040002
 int drawable hero_multipack 0x7f040003
 int drawable hero_rotopack 0x7f040004
-int drawable hero_sinarjaya 0x7f040005
 int drawable hero_topprinting 0x7f040006
 int drawable hterootopack 0x7f040007
 int drawable ic_call_answer 0x7f040008
@@ -90,7 +90,7 @@ int drawable ic_call_answer_video 0x7f04000a
 int drawable ic_call_answer_video_low 0x7f04000b
 int drawable ic_call_decline 0x7f04000c
 int drawable ic_call_decline_low 0x7f04000d
-int drawable ic_launcher 0x7f04000e
+int drawable ic_launcher_foreground 0x7f04003b
 int drawable logo_thamrin_jaya 0x7f04000f
 int drawable logo_tj 0x7f040010
 int drawable maxtech 0x7f040011
@@ -117,22 +117,11 @@ int drawable prod_hte_standing_pouch 0x7f040025
 int drawable prod_mp_corrugated_box 0x7f040026
 int drawable prod_mp_karton_partisi 0x7f040027
 int drawable prod_mp_mailer_box 0x7f040028
-int drawable prod_mx_dukungan_teknis 0x7f040029
 int drawable prod_mx_mesin_produksi 0x7f04002a
-int drawable prod_mx_spare_parts 0x7f04002b
-int drawable prod_sj_cigarette_paper 0x7f04002c
-int drawable prod_sj_plug_wrap 0x7f04002d
-int drawable prod_sj_tipping_paper 0x7f04002e
 int drawable prod_tp_brosur_katalog 0x7f04002f
 int drawable prod_tp_cetak_koper 0x7f040030
 int drawable prod_tp_kartu_nama 0x7f040031
 int drawable prod_tp_media_promosi 0x7f040032
-int drawable service_globalindo 0x7f040033
-int drawable service_maxtech 0x7f040034
-int drawable service_multipack 0x7f040035
-int drawable service_rotopack 0x7f040036
-int drawable service_sinarjaya 0x7f040037
-int drawable service_topprinting 0x7f040038
 int drawable sinarjaya 0x7f040039
 int drawable topprintingjaya 0x7f04003a
 int id accessibility_action_clickable_span 0x7f050000
@@ -235,6 +224,8 @@ int layout notification_template_custom_big 0x7f070005
 int layout notification_template_icon_group 0x7f070006
 int layout notification_template_part_chronometer 0x7f070007
 int layout notification_template_part_time 0x7f070008
+int mipmap ic_launcher 0x7f0b0000
+int mipmap ic_launcher_round 0x7f0b0001
 int string androidx_startup 0x7f080000
 int string app_name 0x7f080001
 int string call_notification_answer_action 0x7f080002

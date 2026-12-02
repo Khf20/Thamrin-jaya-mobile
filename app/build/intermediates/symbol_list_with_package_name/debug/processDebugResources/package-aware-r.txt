@@ -49,6 +49,7 @@ color androidx_core_ripple_material_light
 color androidx_core_secondary_text_default_material_light
 color call_notification_answer_color
 color call_notification_decline_color
+color ic_launcher_background
 color notification_action_color_filter
 color notification_icon_bg_color
 color primary
@@ -82,7 +83,6 @@ drawable hero_globalindo
 drawable hero_maxtech
 drawable hero_multipack
 drawable hero_rotopack
-drawable hero_sinarjaya
 drawable hero_topprinting
 drawable hterootopack
 drawable ic_call_answer
@@ -91,7 +91,7 @@ drawable ic_call_answer_video
 drawable ic_call_answer_video_low
 drawable ic_call_decline
 drawable ic_call_decline_low
-drawable ic_launcher
+drawable ic_launcher_foreground
 drawable logo_thamrin_jaya
 drawable logo_tj
 drawable maxtech
@@ -118,22 +118,11 @@ drawable prod_hte_standing_pouch
 drawable prod_mp_corrugated_box
 drawable prod_mp_karton_partisi
 drawable prod_mp_mailer_box
-drawable prod_mx_dukungan_teknis
 drawable prod_mx_mesin_produksi
-drawable prod_mx_spare_parts
-drawable prod_sj_cigarette_paper
-drawable prod_sj_plug_wrap
-drawable prod_sj_tipping_paper
 drawable prod_tp_brosur_katalog
 drawable prod_tp_cetak_koper
 drawable prod_tp_kartu_nama
 drawable prod_tp_media_promosi
-drawable service_globalindo
-drawable service_maxtech
-drawable service_multipack
-drawable service_rotopack
-drawable service_sinarjaya
-drawable service_topprinting
 drawable sinarjaya
 drawable topprintingjaya
 id accessibility_action_clickable_span
@@ -236,6 +225,8 @@ layout notification_template_custom_big
 layout notification_template_icon_group
 layout notification_template_part_chronometer
 layout notification_template_part_time
+mipmap ic_launcher
+mipmap ic_launcher_round
 string androidx_startup
 string app_name
 string call_notification_answer_action

@@ -1,34 +1,57 @@
 package com.thamrinjaya.app.theme
 
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 // UI v2 — token warna dari Figma "Desain Mobile Thamrin Jaya Group".
 // Nama token lama dipertahankan, nilainya diganti ke palet v2 (zinc netral),
 // supaya semua layar yang memakai token ini ikut berubah.
-val Slate900 = Color(0xFF18181B) // text/primary & action/primary
-val Slate800 = Color(0xFF27272A)
-val Slate700 = Color(0xFF3F3F46)
-val Slate600 = Color(0xFF52525B) // text/secondary
-val Slate500 = Color(0xFF71717A)
-val Slate400 = Color(0xFFA1A1AA)
-val Slate300 = Color(0xFFD4D4D8)
-val Slate200 = Color(0xFFE4E4E7) // border/default
-val Slate100 = Color(0xFFF4F4F5) // bg/subtle
-val Slate50 = Color(0xFFFBF9F5) // bg/page
+val Slate900: Color @Composable get() = MaterialTheme.colorScheme.onSurface
+val Slate800: Color @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant
+val Slate700: Color @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant
+val Slate600: Color @Composable get() = MaterialTheme.colorScheme.onSurfaceVariant
+// Muted text color. Material's outline token is intentionally lighter and
+// meant for decoration, so it does not have enough contrast as body text.
+val Slate500: Color @Composable get() =
+    if (isSystemInDarkTheme()) Color(0xFFA1A1AA) else Color(0xFF71717A)
+val Slate400: Color @Composable get() = MaterialTheme.colorScheme.outlineVariant
+val Slate300: Color @Composable get() = MaterialTheme.colorScheme.outlineVariant
+val Slate200: Color @Composable get() = MaterialTheme.colorScheme.outline
+val Slate100: Color @Composable get() = MaterialTheme.colorScheme.surfaceVariant
+val Slate50: Color @Composable get() = MaterialTheme.colorScheme.background
 
-val White = Color(0xFFFFFFFF)
+val White: Color @Composable get() = MaterialTheme.colorScheme.surface
 val WhatsAppGreen = Color(0xFF15803D) // action/whatsapp
 val WhatsAppDark = Color(0xFF166534)
 
 // Token baru v2
-val GroupAccent = Color(0xFF0369A1) // brand grup
-val GroupAccentSubtle = Color(0xFFE0F2FE)
-val PageBackground = Color(0xFFFBF9F5) // bg/page
-val LinkBlue = Color(0xFF1D4ED8) // action/link
-val SuccessText = Color(0xFF166534)
-val SuccessBg = Color(0xFFF0FDF4)
-val ErrorColor = Color(0xFFB91C1C)
-val ErrorBg = Color(0xFFFEF2F2)
+val GroupAccent: Color @Composable get() = MaterialTheme.colorScheme.primary
+val GroupAccentSubtle: Color @Composable get() = MaterialTheme.colorScheme.secondaryContainer
+val PageBackground: Color @Composable get() = MaterialTheme.colorScheme.background
+val LinkBlue: Color @Composable get() = MaterialTheme.colorScheme.primary
+val SuccessText: Color @Composable get() = MaterialTheme.colorScheme.onTertiaryContainer
+val SuccessBg: Color @Composable get() = MaterialTheme.colorScheme.tertiaryContainer
+val ErrorColor: Color @Composable get() = MaterialTheme.colorScheme.error
+val ErrorBg: Color @Composable get() = MaterialTheme.colorScheme.errorContainer
+
+@Composable
+fun brandAccentForeground(accentColor: Color): Color {
+    if (!isSystemInDarkTheme()) return accentColor
+
+    val lightening = 0.62f
+    return Color(
+        red = accentColor.red * (1f - lightening) + lightening,
+        green = accentColor.green * (1f - lightening) + lightening,
+        blue = accentColor.blue * (1f - lightening) + lightening,
+        alpha = accentColor.alpha
+    )
+}
+
+@Composable
+fun brandAccentContainer(lightColor: Color): Color =
+    if (isSystemInDarkTheme()) MaterialTheme.colorScheme.surfaceVariant else lightColor
 
 // Business Unit Accent Colors (v2)
 val GlobalindoAccent = Color(0xFFB45309)

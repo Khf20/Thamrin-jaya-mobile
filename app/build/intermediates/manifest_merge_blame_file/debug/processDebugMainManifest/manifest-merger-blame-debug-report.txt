@@ -78,12 +78,12 @@
 45-->[androidx.core:core:1.15.0] C:\Users\PII\.gradle\caches\8.13\transforms\99d2a5a2f592a8551bc6ea816ba953e1\transformed\core-1.15.0\AndroidManifest.xml:28:18-86
 46        android:debuggable="true"
 47        android:extractNativeLibs="false"
-48        android:icon="@drawable/ic_launcher"
-48-->C:\Thamrin-jaya-mobile\app\src\main\AndroidManifest.xml:28:9-45
+48        android:icon="@mipmap/ic_launcher"
+48-->C:\Thamrin-jaya-mobile\app\src\main\AndroidManifest.xml:28:9-43
 49        android:label="@string/app_name"
 49-->C:\Thamrin-jaya-mobile\app\src\main\AndroidManifest.xml:29:9-41
-50        android:roundIcon="@drawable/ic_launcher"
-50-->C:\Thamrin-jaya-mobile\app\src\main\AndroidManifest.xml:30:9-50
+50        android:roundIcon="@mipmap/ic_launcher_round"
+50-->C:\Thamrin-jaya-mobile\app\src\main\AndroidManifest.xml:30:9-54
 51        android:supportsRtl="true"
 51-->C:\Thamrin-jaya-mobile\app\src\main\AndroidManifest.xml:31:9-35
 52        android:testOnly="true"

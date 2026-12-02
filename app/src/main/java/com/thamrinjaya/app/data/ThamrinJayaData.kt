@@ -12,15 +12,26 @@ import com.thamrinjaya.app.theme.*
 
 object ThamrinJayaData {
 
+    private const val UNVERIFIED_SAMPLE_WHATSAPP = "6281234567890"
+
     const val HOLDING_NAME = "Thamrin Jaya Group"
     const val HOLDING_SLOGAN = "Enam keahlian. Satu visi ke depan."
     const val HOLDING_SUBTITLE = "ONE GROUP. MORE POSSIBILITIES."
     const val HOLDING_OVERVIEW = "Dari kemasan presisi hingga teknologi mesin produksi. Menghubungkan seluruh kebutuhan industri dalam satu ekosistem terpadu."
-    const val HOLDING_ADDRESS = "Pusat Bisnis Thamrin Jaya, Jl. Thamrin No. 88, Semarang, Jawa Tengah 50134"
-    const val HOLDING_PHONE = "024-7654-3200"
-    const val HOLDING_WHATSAPP = "6281234567890"
-    const val HOLDING_EMAIL = "info@thamrinjayagroup.com"
-    const val HOLDING_HOURS = "Senin – Jumat: 08.00 – 17.00 WIB"
+    const val HOLDING_PHONE = ""
+    const val HOLDING_WHATSAPP = ""
+    const val HOLDING_EMAIL = ""
+    const val HOLDING_HOURS = ""
+
+    fun isWhatsAppNumberConfigured(number: String): Boolean {
+        val digitsOnly = number.filter { it.isDigit() }
+        val normalizedNumber = if (digitsOnly.startsWith("0")) {
+            "62${digitsOnly.drop(1)}"
+        } else {
+            digitsOnly
+        }
+        return normalizedNumber.isNotBlank() && normalizedNumber != UNVERIFIED_SAMPLE_WHATSAPP
+    }
 
     private val defaultPillars = listOf(
         QualityPillar(
@@ -58,13 +69,13 @@ object ThamrinJayaData {
             commitment = "Kami menghubungkan kebutuhan bisnis dengan pendekatan produksi yang terencana, komunikasi yang terbuka, dan perhatian pada setiap detail.",
             logoResId = R.drawable.globalindo,
             heroImageResId = R.drawable.hero_globalindo,
-            serviceImageResId = R.drawable.service_globalindo,
+            serviceImageResId = R.drawable.prod_gl_folding_carton,
             accentColor = GlobalindoAccent,
             lightColor = GlobalindoLight,
             address = "Jl. Industri Candi Raya No. 18, Kawasan Industri Candi, Ngaliyan, Kota Semarang, Jawa Tengah 50181",
             area = "Candi, Semarang",
             phone = "024-7654-3210",
-            whatsapp = "6281234567890",
+            whatsapp = "",
             email = "sales@globalindo.co",
             operationalHours = "Senin – Jumat: 08.00 – 17.00 | Sabtu: 08.00 – 14.00 WIB",
             mapQuery = "Kawasan Industri Candi Blok XI No. 18 Semarang",
@@ -177,16 +188,16 @@ object ThamrinJayaData {
             commitment = "Mendukung kebutuhan penyimpanan dan distribusi melalui kemasan kardus dan karton yang presisi dan kuat.",
             logoResId = R.drawable.multipack,
             heroImageResId = R.drawable.hero_multipack,
-            serviceImageResId = R.drawable.service_multipack,
+            serviceImageResId = R.drawable.prod_mp_corrugated_box,
             accentColor = MultipackAccent,
             lightColor = MultipackLight,
-            address = "Kawasan Industri Terboyo Blok E No. 9, Genuk, Kota Semarang, Jawa Tengah 50118",
-            area = "Terboyo, Semarang",
-            phone = "024-7654-3211",
-            whatsapp = "6281234567891",
-            email = "sales@multipack-tj.co.id",
+            address = "Jl. Raya Bakalan No. 19, Pagak, Beji, Pasuruan, Jawa Timur 67154",
+            area = "Pagak, Beji, Pasuruan",
+            phone = "(0343) 4503300",
+            whatsapp = "6282230436554",
+            email = "multipackthamrinjaya@gmail.com",
             operationalHours = "Senin – Jumat: 08.00 – 17.00 WIB",
-            mapQuery = "Kawasan Industri Terboyo Blok E No. 9 Semarang",
+            mapQuery = "Jl. Raya Bakalan No. 19, Pagak, Beji, Pasuruan, Jawa Timur 67154",
             totalLeadTime = "5 – 10 Hari Kerja",
             categories = listOf("Semua", "Corrugated Box", "Mailer Box", "Partisi Karton"),
             pillars = defaultPillars,
@@ -281,16 +292,16 @@ object ThamrinJayaData {
             commitment = "Mendukung perlindungan produk melalui pilihan kemasan fleksibel, material barrier, dan proses finishing sesuai kebutuhan.",
             logoResId = R.drawable.hterootopack,
             heroImageResId = R.drawable.hero_rotopack,
-            serviceImageResId = R.drawable.service_rotopack,
+            serviceImageResId = R.drawable.prod_hte_standing_pouch,
             accentColor = HteAccent,
             lightColor = HteLight,
-            address = "Jl. Raya Semarang-Demak KM 9.5, Sayung Industri, Kab. Demak, Jawa Tengah 59563",
-            area = "Sayung, Demak",
-            phone = "024-7654-3212",
-            whatsapp = "6281234567892",
-            email = "sales@hterotopack.co.id",
+            address = "Dusun Ledok RT 003 RW 005, Kemirisewu, Pandaan, Pasuruan, Jawa Timur",
+            area = "Kemirisewu, Pandaan, Pasuruan",
+            phone = "0822-6449-0519",
+            whatsapp = "6282264490519",
+            email = "purchasing.hte@gmail.com",
             operationalHours = "Senin – Jumat: 08.00 – 17.00 WIB",
-            mapQuery = "Sayung Industri Semarang Demak KM 9.5",
+            mapQuery = "Dusun Ledok RT 003 RW 005, Kemirisewu, Pandaan, Pasuruan, Jawa Timur",
             totalLeadTime = "10 – 15 Hari Kerja",
             categories = listOf("Semua", "Standing Pouch", "Roll Packaging", "Sachet"),
             pillars = defaultPillars,
@@ -376,7 +387,7 @@ object ThamrinJayaData {
         Company(
             id = "maxtech",
             number = "04",
-            name = "Maxtech Solution Indonesia",
+            name = "PT Maxtech Solution Indonesia",
             shortName = "Maxtech",
             category = "Cigarette Machinery",
             slogan = "Teknologi untuk langkah berikutnya.",
@@ -385,16 +396,16 @@ object ThamrinJayaData {
             commitment = "Mendukung kebutuhan teknologi produksi melalui konsultasi teknis, mesin, komponen presisi, dan layanan purna jual.",
             logoResId = R.drawable.maxtech,
             heroImageResId = R.drawable.hero_maxtech,
-            serviceImageResId = R.drawable.service_maxtech,
+            serviceImageResId = R.drawable.prod_mx_mesin_produksi,
             accentColor = MaxtechAccent,
             lightColor = MaxtechLight,
-            address = "Kawasan Industri Wijayakusuma Blok B No. 4, Tugurejo, Semarang, Jawa Tengah 50152",
-            area = "Wijayakusuma, Semarang",
-            phone = "024-7654-3213",
-            whatsapp = "6281234567893",
-            email = "support@maxtech.co.id",
+            address = "LK Bakalan RT 001 RW 001, Pagak, Beji, Pasuruan, Jawa Timur",
+            area = "Pagak, Beji, Pasuruan",
+            phone = "0812-3016-9949",
+            whatsapp = "6281230169949",
+            email = "ptmaxtechsolutionindonesia@gmail.com",
             operationalHours = "Senin – Jumat: 08.00 – 17.00 WIB",
-            mapQuery = "Kawasan Industri Wijayakusuma Blok B No. 4 Semarang",
+            mapQuery = "LK Bakalan RT 001 RW 001, Pagak, Beji, Pasuruan, Jawa Timur",
             totalLeadTime = "Sesuai Lingkup Kerja Mesin",
             categories = listOf("Semua", "Mesin Pembuat", "Spare Parts", "Retrofit"),
             pillars = defaultPillars,
@@ -423,7 +434,7 @@ object ThamrinJayaData {
                     finishing = "Grinding presisi, heat treatment pendinginan stabil",
                     moq = "Sesuai Part",
                     leadTime = "3 – 7 hari kerja",
-                    imageResId = R.drawable.prod_mx_spare_parts
+                    imageResId = null
                 ),
                 Product(
                     id = "mx-3",
@@ -436,7 +447,7 @@ object ThamrinJayaData {
                     finishing = "Kalibrasi mekanik dan uji running test pabrik",
                     moq = "Kontrak Servis",
                     leadTime = "14 – 21 hari kerja",
-                    imageResId = R.drawable.prod_mx_dukungan_teknis
+                    imageResId = null
                 )
             ),
             steps = listOf(
@@ -488,17 +499,17 @@ object ThamrinJayaData {
             history = "Berpengalaman sejak 2012 sebagai pemasok terpercaya material rokok bagi berbagai pabrik rokok skala menengah hingga besar.",
             commitment = "Mendukung kelancaran produksi melalui penyediaan material pendukung yang sesuai dengan kebutuhan proses industri.",
             logoResId = R.drawable.sinarjaya,
-            heroImageResId = R.drawable.hero_sinarjaya,
-            serviceImageResId = R.drawable.service_sinarjaya,
+            heroImageResId = null,
+            serviceImageResId = null,
             accentColor = SinarJayaAccent,
             lightColor = SinarJayaLight,
-            address = "Jl. Kaligawe Raya KM 5.2, Genuk, Kota Semarang, Jawa Tengah 50118",
-            area = "Kaligawe, Semarang",
-            phone = "024-7654-3214",
-            whatsapp = "6281234567894",
-            email = "sales@sinarjaya-tj.co.id",
+            address = "Ledok, Kemirisewu, Kec. Pandaan, Pasuruan, Jawa Timur 67156",
+            area = "Kemirisewu, Pandaan, Pasuruan",
+            phone = "",
+            whatsapp = "6281357893685",
+            email = "cig.sinarjaya@gmail.com",
             operationalHours = "Senin – Jumat: 08.00 – 17.00 WIB",
-            mapQuery = "Jl. Kaligawe Raya KM 5.2 Genuk Semarang",
+            mapQuery = "Ledok, Kemirisewu, Kec. Pandaan, Pasuruan, Jawa Timur 67156",
             totalLeadTime = "3 – 7 Hari Kerja",
             categories = listOf("Semua", "Cigarette Paper", "Tipping Paper", "Plug Wrap"),
             pillars = defaultPillars,
@@ -514,7 +525,7 @@ object ThamrinJayaData {
                     finishing = "Vergie garis halus / plain, pembakaran terkontrol",
                     moq = "100 bobbin",
                     leadTime = "3 – 5 hari kerja",
-                    imageResId = R.drawable.prod_sj_cigarette_paper
+                    imageResId = null
                 ),
                 Product(
                     id = "sj-2",
@@ -527,7 +538,7 @@ object ThamrinJayaData {
                     finishing = "Cetak motif gabus/emas/putih, hot stamping, laser perforasi",
                     moq = "50 bobbin",
                     leadTime = "4 – 6 hari kerja",
-                    imageResId = R.drawable.prod_sj_tipping_paper
+                    imageResId = null
                 ),
                 Product(
                     id = "sj-3",
@@ -540,7 +551,7 @@ object ThamrinJayaData {
                     finishing = "Tensile strength tinggi tahan putus di mesin kencang",
                     moq = "50 bobbin",
                     leadTime = "3 – 5 hari kerja",
-                    imageResId = R.drawable.prod_sj_plug_wrap
+                    imageResId = null
                 )
             ),
             steps = listOf(
@@ -577,7 +588,7 @@ object ThamrinJayaData {
         Company(
             id = "topprinting",
             number = "06",
-            name = "Top Printing",
+            name = "Top Printing Jaya",
             shortName = "Top Printing",
             category = "Digital Printing",
             slogan = "Dari ide menjadi impresi.",
@@ -586,16 +597,16 @@ object ThamrinJayaData {
             commitment = "Mendukung komunikasi merek melalui layanan cetak materi promosi, kebutuhan bisnis, dan personalisasi produk.",
             logoResId = R.drawable.topprintingjaya,
             heroImageResId = R.drawable.hero_topprinting,
-            serviceImageResId = R.drawable.service_topprinting,
+            serviceImageResId = R.drawable.prod_tp_brosur_katalog,
             accentColor = TopPrintingAccent,
             lightColor = TopPrintingLight,
-            address = "Jl. M.T. Haryono No. 128, Karangkidul, Kota Semarang, Jawa Tengah 50136",
-            area = "M.T. Haryono, Semarang",
-            phone = "024-7654-3215",
-            whatsapp = "6281234567895",
-            email = "order@topprinting-tj.co.id",
+            address = "Jl. Raya Bakalan No. 1A, Pagak, Beji, Pasuruan, Jawa Timur",
+            area = "Pagak, Beji, Pasuruan",
+            phone = "0812-5953-9186",
+            whatsapp = "6281259539186",
+            email = "boxpackaging.id@gmail.com",
             operationalHours = "Senin – Jumat: 08.00 – 17.00 | Sabtu: 08.00 – 15.00 WIB",
-            mapQuery = "Jl. M.T. Haryono No. 128 Semarang",
+            mapQuery = "Jl. Raya Bakalan No. 1A, Pagak, Beji, Pasuruan, Jawa Timur",
             totalLeadTime = "1 – 3 Hari Kerja (Cepat Jadi)",
             categories = listOf("Semua", "Brosur & Katalog", "Kartu Nama", "Media Promosi"),
             pillars = defaultPillars,

@@ -128,9 +128,9 @@ MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\PI
 	android:label
 		ADDED from C:\Thamrin-jaya-mobile\app\src\main\AndroidManifest.xml:29:9-41
 	android:roundIcon
-		ADDED from C:\Thamrin-jaya-mobile\app\src\main\AndroidManifest.xml:30:9-50
+		ADDED from C:\Thamrin-jaya-mobile\app\src\main\AndroidManifest.xml:30:9-54
 	android:icon
-		ADDED from C:\Thamrin-jaya-mobile\app\src\main\AndroidManifest.xml:28:9-45
+		ADDED from C:\Thamrin-jaya-mobile\app\src\main\AndroidManifest.xml:28:9-43
 	android:allowBackup
 		ADDED from C:\Thamrin-jaya-mobile\app\src\main\AndroidManifest.xml:27:9-35
 	android:theme

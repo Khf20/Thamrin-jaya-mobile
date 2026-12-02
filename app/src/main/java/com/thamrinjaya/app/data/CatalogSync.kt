@@ -4,6 +4,9 @@ import com.thamrinjaya.app.model.Company
 import com.thamrinjaya.app.model.Product
 import com.thamrinjaya.app.model.ProductionStep
 import com.thamrinjaya.app.model.QualityPillar
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -12,6 +15,13 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
+
+enum class CatalogSyncStatus {
+    Loading,
+    Current,
+    BundledFallback,
+    Stale
+}
 
 /**
  * Penghubung aplikasi <-> admin.
@@ -22,19 +32,30 @@ import java.net.URL
  * aksen) tetap dari aplikasi karena server tidak menyimpannya.
  *
  * Bila pengambilan gagal — tidak ada internet, server gratis Render sedang
- * tidur, atau respons tidak wajar — fungsi ini diam saja dan aplikasi terus
- * memakai data tertanam. Tidak pernah ada layar kosong gara-gara sinkronisasi.
+ * tidur, atau respons tidak wajar — aplikasi terus memakai data tertanam dan
+ * menampilkan status sinkronisasi. Tidak pernah ada layar kosong gara-gara sync.
  */
 object CatalogSync {
 
     private const val API_URL = "https://thamrin-jaya-admin-mobile.onrender.com/api/catalog"
 
+    var status by mutableStateOf(CatalogSyncStatus.Loading)
+        private set
+
+    private var hasLoadedRemoteCatalog = false
+
     suspend fun syncFromServer() {
+        status = CatalogSyncStatus.Loading
         // Server gratis bisa butuh waktu untuk bangun, jadi dicoba sampai
         // 3 kali dengan jeda. Berhasil sekali saja sudah cukup.
         repeat(3) { attempt ->
             if (attemptSync()) return
             if (attempt < 2) delay(4_000)
+        }
+        status = if (hasLoadedRemoteCatalog) {
+            CatalogSyncStatus.Stale
+        } else {
+            CatalogSyncStatus.BundledFallback
         }
     }
 
@@ -47,7 +68,13 @@ object CatalogSync {
     suspend fun syncPeriodically(intervalMillis: Long = 180_000L) {
         while (true) {
             delay(intervalMillis)
-            attemptSync()
+            if (!attemptSync()) {
+                status = if (hasLoadedRemoteCatalog) {
+                    CatalogSyncStatus.Stale
+                } else {
+                    CatalogSyncStatus.BundledFallback
+                }
+            }
         }
     }
 
@@ -62,6 +89,8 @@ object CatalogSync {
         }
         if (merged == null) return false
         ThamrinJayaData.applyCatalog(merged)
+        hasLoadedRemoteCatalog = true
+        status = CatalogSyncStatus.Current
         return true
     }
 
@@ -79,16 +108,25 @@ object CatalogSync {
         val array = root.optJSONArray("companies") ?: return null
         if (array.length() == 0) return null
 
-        val bundledById = ThamrinJayaData.bundled().associateBy { it.id }
-        val result = mutableListOf<Company>()
+        val bundled = ThamrinJayaData.bundled()
+        val bundledById = bundled.associateBy { it.id }
+        val remoteById = mutableMapOf<String, JSONObject>()
         for (i in 0 until array.length()) {
             val json = array.getJSONObject(i)
             // Unit yang belum dikenal aplikasi dilewati dulu: belum ada logo
             // dan warna aksen lokal untuknya. Keenam unit yang ada selalu cocok.
-            val base = bundledById[json.optString("id")] ?: continue
-            result += mergeCompany(base, json)
+            val id = json.optString("id")
+            if (id in bundledById) {
+                remoteById[id] = json
+            }
         }
-        return result.ifEmpty { null }
+        if (remoteById.isEmpty()) return null
+
+        // Jangan biarkan respons parsial dari server menghapus unit yang masih
+        // tersedia di katalog tertanam.
+        return bundled.map { base ->
+            remoteById[base.id]?.let { mergeCompany(base, it) } ?: base
+        }
     }
 
     private fun mergeCompany(base: Company, json: JSONObject): Company {
@@ -96,10 +134,12 @@ object CatalogSync {
             ?: base.products
         val categories = json.optJSONArray("categories")?.toStringList()
             ?.takeIf { it.isNotEmpty() } ?: base.categories
+        val number = json.text("number", base.number)
+        val name = json.text("name", base.name).withoutTrailingUnitNumber(number)
 
         return base.copy(
-            number = json.text("number", base.number),
-            name = json.text("name", base.name),
+            number = number,
+            name = name,
             shortName = json.text("short_name", base.shortName),
             category = json.text("category", base.category),
             slogan = json.text("slogan", base.slogan),
@@ -119,6 +159,13 @@ object CatalogSync {
             products = products,
             steps = json.optJSONArray("steps")?.let { mergeSteps(it) } ?: base.steps
         )
+    }
+
+    private fun String.withoutTrailingUnitNumber(number: String): String {
+        val unitNumber = number.trim()
+        if (unitNumber.isBlank()) return this
+
+        return replace(Regex("""\s+${Regex.escape(unitNumber)}$"""), "").trimEnd()
     }
 
     private fun mergeProducts(base: Company, array: JSONArray): List<Product> {

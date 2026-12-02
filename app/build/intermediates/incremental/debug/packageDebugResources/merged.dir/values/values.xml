@@ -6,6 +6,7 @@
     <color name="accent_multipack">#8A5A2B</color>
     <color name="accent_sinarjaya">#A8721F</color>
     <color name="accent_topprinting">#C94C6E</color>
+    <color name="ic_launcher_background">#FFFFFF</color>
     <color name="primary">#1E293B</color>
     <color name="primary_dark">#0F172A</color>
     <string name="app_name">Thamrin Jaya</string>

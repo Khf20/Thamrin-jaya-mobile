@@ -27,6 +27,8 @@ fun BottomContactBar(
     onWhatsAppClick: () -> Unit,
     onPhoneClick: () -> Unit,
     onMapClick: () -> Unit,
+    showPhone: Boolean = true,
+    showWhatsApp: Boolean = true,
     // Dipertahankan untuk kompatibilitas pemanggil; di v2 tombol WhatsApp
     // selalu memakai hijau WhatsApp resmi, bukan aksen unit.
     accentColor: Color = Slate900,
@@ -46,62 +48,65 @@ fun BottomContactBar(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // WhatsApp Button — hijau #15803D + ikon chat
-            Box(
-                modifier = Modifier
-                    .weight(1.8f)
-                    .height(48.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(WhatsAppGreen)
-                    .clickable { onWhatsAppClick() },
-                contentAlignment = Alignment.Center
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+            if (showWhatsApp) {
+                Box(
+                    modifier = Modifier
+                        .weight(if (showPhone) 1.8f else 1f)
+                        .heightIn(min = 48.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(WhatsAppGreen)
+                        .clickable { onWhatsAppClick() },
+                    contentAlignment = Alignment.Center
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.Chat,
-                        contentDescription = null,
-                        tint = White,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Text(
-                        text = "WhatsApp",
-                        color = White,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Chat,
+                            contentDescription = null,
+                            tint = Color.White,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Text(
+                            text = "WhatsApp",
+                            color = Color.White,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
                 }
             }
 
-            // Phone Button
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .height(48.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .border(1.dp, Slate200, RoundedCornerShape(12.dp))
-                    .background(White)
-                    .clickable { onPhoneClick() },
-                contentAlignment = Alignment.Center
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+            if (showPhone) {
+                // Phone Button
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .border(1.dp, Slate200, RoundedCornerShape(12.dp))
+                        .background(White)
+                        .clickable { onPhoneClick() },
+                    contentAlignment = Alignment.Center
                 ) {
-                    Icon(
-                        imageVector = Icons.Default.Phone,
-                        contentDescription = null,
-                        tint = Slate900,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Text(
-                        text = "Telp",
-                        color = Slate900,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Phone,
+                            contentDescription = null,
+                            tint = Slate900,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Text(
+                            text = "Telp",
+                            color = Slate900,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
                 }
             }
 
@@ -109,7 +114,7 @@ fun BottomContactBar(
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .height(48.dp)
+                    .heightIn(min = 48.dp)
                     .clip(RoundedCornerShape(12.dp))
                     .border(1.dp, Slate200, RoundedCornerShape(12.dp))
                     .background(White)
