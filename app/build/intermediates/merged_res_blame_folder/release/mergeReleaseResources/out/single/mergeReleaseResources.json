@@ -1,0 +1,122 @@
+[
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_hero_multipack.webp.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/hero_multipack.webp"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_hero_maxtech.webp.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/hero_maxtech.webp"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_prod_mp_mailer_box.webp.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/prod_mp_mailer_box.webp"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_maxtech.webp.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/maxtech.webp"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_prod_mp_corrugated_box.webp.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/prod_mp_corrugated_box.webp"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_prod_gl_custom_packaging.webp.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/prod_gl_custom_packaging.webp"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_prod_tp_kartu_nama.webp.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/prod_tp_kartu_nama.webp"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_logo_tj.jpeg.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/logo_tj.jpeg"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_topprintingjaya.webp.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/topprintingjaya.webp"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_prod_gl_paper_sleeve.webp.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/prod_gl_paper_sleeve.webp"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_globalindo.webp.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/globalindo.webp"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_prod_tp_cetak_koper.webp.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/prod_tp_cetak_koper.webp"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_sinarjaya.webp.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/sinarjaya.webp"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_hero_topprinting.webp.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/hero_topprinting.webp"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.thamrinjaya.app-main-5:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_hterootopack.webp.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/hterootopack.webp"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_prod_hte_standing_pouch.webp.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/prod_hte_standing_pouch.webp"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_prod_mx_mesin_produksi.webp.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/prod_mx_mesin_produksi.webp"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.thamrinjaya.app-main-5:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_hero_globalindo.webp.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/hero_globalindo.webp"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_prod_gl_folding_carton.webp.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/prod_gl_folding_carton.webp"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_hero_rotopack.webp.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/hero_rotopack.webp"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_multipack.webp.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/multipack.webp"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_prod_hte_sachet_packaging.webp.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/prod_hte_sachet_packaging.webp"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_prod_tp_brosur_katalog.webp.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/prod_tp_brosur_katalog.webp"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_prod_hte_roll_packaging.webp.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/prod_hte_roll_packaging.webp"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_prod_tp_media_promosi.webp.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/prod_tp_media_promosi.webp"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_prod_mp_karton_partisi.webp.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/prod_mp_karton_partisi.webp"
+    },
+    {
+        "merged": "com.thamrinjaya.app-release-4:/drawable_logo_thamrin_jaya.xml.flat",
+        "source": "com.thamrinjaya.app-main-5:/drawable/logo_thamrin_jaya.xml"
+    }
+]
